@@ -1,0 +1,113 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: Canvas;
+  color: CanvasText;
+  font-family: "JetBrains Mono", monospace;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+/* Main container */
+.construction {
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+
+/* Construction tape */
+.tape {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 76px;
+  padding: 9px 0;
+
+  background: repeating-linear-gradient(
+    135deg,
+    #111 0px,
+    #111 14px,
+    #ffcc00 14px,
+    #ffcc00 30px
+  );
+
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* Yellow text area */
+.tape-text {
+  height: 58px;
+  width: 100%;
+  background: #ffcc00;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+  color: #111;
+
+  font-size: clamp(16px, 2.5vw, 24px);
+  font-weight: 800;
+}
+
+/* Marquee animation */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+
+  animation: marquee 18s linear infinite;
+}
+
+.marquee-track span {
+  display: block;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Continuous scrolling */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Crossed tapes */
+.tape-back {
+  top: 50%;
+  transform: translateY(-50%) rotate(-4deg);
+  z-index: 1;
+}
+
+.tape-front {
+  top: 50%;
+  transform: translateY(-50%) rotate(4deg);
+  z-index: 2;
+}
+
+/* Opposite marquee direction */
+.tape-back .marquee-track {
+  animation-direction: reverse;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
